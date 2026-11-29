@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F2F4F1">
+<title>ATHLONIQ</title>
+<style>
+:root{--bg:#F2F4F1;--sf:#fff;--tx:#172B3A;--tx2:#5b6770;--ac:#91A895;--act:#3f5c48;--bd:#dce1dc;--sh:0 1px 2px rgba(23,43,58,.08);--navy:#172B3A;color-scheme:light}
+:root[data-theme=dark]{--bg:#101820;--sf:#172B3A;--tx:#F2F4F1;--tx2:#9aa8b0;--act:#91A895;--bd:#27414f;--sh:none;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;transition:background .2s,color .2s;padding-top:env(safe-area-inset-top,0px)}
+.app{display:grid;grid-template-columns:220px 1fr;min-height:100%}
+aside{border-right:1px solid var(--bd);padding:20px 12px;background:var(--sf);position:sticky;top:0;height:100vh;align-self:start}
+.brand{display:flex;align-items:center;gap:10px;padding:0 8px 20px}
+.brand svg{width:28px;height:28px;fill:var(--act)}
+.brand b{letter-spacing:.28em;font-size:15px}
+nav{display:flex;flex-direction:column;gap:2px}
+nav a{padding:9px 12px;border-radius:8px;color:var(--tx2);text-decoration:none;font-weight:500}
+nav a:hover{background:var(--bg)}
+nav a[aria-current=page]{background:var(--bg);color:var(--tx);box-shadow:inset 3px 0 0 var(--ac)}
+main{padding:28px;max-width:960px;width:100%}
+h1{font-size:24px;margin:0 0 4px;letter-spacing:-.01em}
+h2{font-size:15px;margin:0 0 10px}
+.sub{color:var(--tx2);margin:0 0 22px}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:16px;box-shadow:var(--sh);margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.grid .card{margin:0}
+.big{font-size:30px;font-weight:600}
+.muted{color:var(--tx2);font-size:13px}
+button,input,select{font:inherit;color:inherit}
+button{background:var(--act);color:var(--bg);border:0;border-radius:8px;padding:8px 14px;font-weight:600;cursor:pointer;min-height:40px}
+:root[data-theme=light] button{background:var(--navy);color:#F2F4F1}
+button.ghost{background:transparent;color:var(--tx);border:1px solid var(--bd)}
+:root[data-theme=light] button.ghost{background:transparent;color:var(--tx)}
+button.danger{background:transparent;border:1px solid #b4584f;color:#b4584f}
+:root[data-theme=light] button.danger{background:transparent;color:#b4584f}
+input[type=text],select,input[type=number]{background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:8px 10px;min-height:40px;max-width:100%}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row.sp{justify-content:space-between}
+ul.l{list-style:none;margin:0;padding:0}
+ul.l li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--bd)}
+ul.l li span{flex:1;overflow-wrap:anywhere}
+.done{text-decoration:line-through;color:var(--tx2)}
+.warn{border-color:var(--ac);background:var(--bg)}
+.empty{color:var(--tx2);padding:8px 0}
+dialog{background:var(--sf);color:var(--tx);border:1px solid var(--bd);border-radius:12px;max-width:420px;width:calc(100% - 32px)}
+dialog::backdrop{background:rgba(16,24,32,.55)}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:6px;z-index:9;width:calc(100% - 32px);max-width:420px}
+#toast div{background:var(--navy);color:#F2F4F1;padding:10px 14px;border-radius:8px;border-left:4px solid var(--ac);box-shadow:0 4px 12px rgba(0,0,0,.2)}
+#toast .err{border-left-color:#d98b82}
+@media(max-width:800px){
+ .app{grid-template-columns:1fr}
+ aside{position:fixed;inset:auto 0 0 0;height:auto;top:auto;z-index:5;border-right:0;border-top:1px solid var(--bd);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+ .brand{display:none}
+ nav{flex-direction:row;overflow-x:auto}
+ nav a{white-space:nowrap;padding:10px 12px}
+ nav a[aria-current=page]{box-shadow:inset 0 -3px 0 var(--ac)}
+ main{padding:18px 16px 96px}
+}
+
+.mgrid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:14px;margin-bottom:14px;align-items:start}
+.mgrid .card{margin:0}
+.art{aspect-ratio:1;max-width:240px;margin:0 auto 14px;border-radius:14px;background:var(--bg);border:1px solid var(--bd);display:grid;place-items:center}
+.art svg{width:42%;fill:var(--act)}
+.mt{text-align:center;margin-bottom:10px;display:flex;flex-direction:column}
+.mt b{font-size:18px;overflow-wrap:anywhere}
+.ctl{display:flex;justify-content:center;align-items:center;gap:10px;margin:12px 0}
+:root[data-theme] button.ib,:root[data-theme] button.bare{background:transparent;color:var(--tx2);border:0;padding:0;border-radius:50%;min-height:36px;min-width:36px;display:grid;place-items:center;position:relative;transition:transform .12s,color .15s,background .15s}
+:root[data-theme] button.ib{width:46px;height:46px}
+:root[data-theme] button.ib:hover,:root[data-theme] button.bare:hover{background:var(--bg);color:var(--tx)}
+:root[data-theme] button.ib:active,:root[data-theme] button.bare:active{transform:scale(.9)}
+:root[data-theme] button.ib.on,:root[data-theme] button.bare.on{color:var(--act)}
+button.ib.on::after{content:"";position:absolute;bottom:2px;width:5px;height:5px;border-radius:50%;background:var(--act)}
+:root[data-theme] button.ib.big{width:68px;height:68px;background:var(--ac);color:#172B3A}
+:root[data-theme] button.ib.big:hover{background:var(--ac);color:#172B3A;transform:scale(1.04)}
+.one{position:absolute;right:7px;top:6px;font-size:10px;font-weight:700}
+input[type=range]{width:100%;accent-color:var(--ac)}
+.tr{display:flex;align-items:center;gap:4px;padding:4px 0;border-bottom:1px solid var(--bd)}
+.tr .n{width:24px;flex:none;text-align:right;color:var(--tx2);font-size:13px}
+:root[data-theme] button.tt{flex:1;min-width:0;border-radius:6px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:4px 6px;color:var(--tx);overflow:hidden}
+.tt b,.tt span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tr.now .tt{color:var(--act)}
+.tr.now .n{color:var(--act)}
+button.ghost.tab.on{border-color:var(--ac);box-shadow:inset 0 -2px 0 var(--ac)}
+.eqr{display:grid;grid-template-columns:60px 1fr 52px;gap:8px;align-items:center;margin:4px 0}
+.mgrid>*,.grid>*{min-width:0}
+#mini{position:fixed;z-index:6;left:12px;right:12px;bottom:calc(60px + env(safe-area-inset-bottom,0px));background:var(--sf);border:1px solid var(--bd);border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.18);display:flex;align-items:center;gap:2px;padding:6px 8px 9px 14px;overflow:hidden}
+#mini[hidden]{display:none}
+.mi{flex:1;min-width:0;display:flex;flex-direction:column}
+.mi b,.mi span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mo{padding:8px;color:var(--act);font-weight:600;text-decoration:none}
+.mbar{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--bd)}
+.mbar i{display:block;height:100%;width:0;background:var(--ac)}
+body.hasmini main{padding-bottom:170px}
+@media(max-width:800px){.mgrid{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:801px){#mini{left:auto;right:20px;bottom:20px;width:360px}body.hasmini main{padding-bottom:100px}}
+nav a{display:flex;align-items:center;gap:10px}
+nav a svg{flex:none}
+@media(max-width:800px){nav{overflow:visible;gap:0}nav a{flex:1;min-width:0;justify-content:center;padding:12px 0}nav a span{display:none}}
+
+.bar{height:8px;background:var(--bd);border-radius:4px;overflow:hidden;margin:6px 0 10px}
+.bar i{display:block;height:100%;background:var(--ac)}
+input[type=date],input[type=month]{background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:8px 10px;min-height:40px;max-width:100%}
+.gap{margin-top:14px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+ <aside>
+  <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4 28 28h-6l-2.2-5H12.2L10 28H4z M14 18h4l-2-4.6z" fill-rule="evenodd"/></svg><b>ATHLONIQ</b></div>
+  <nav id="nav" aria-label="Main"></nav>
+ </aside>
+ <main id="main"></main>
+</div>
+<dialog id="dlg"><h2 id="dT"></h2><p id="dM" class="muted"></p><div class="row" style="justify-content:flex-end"><button class="ghost" id="dNo"></button><button id="dYes"></button></div></dialog>
+<div id="mini" hidden></div>
+<div id="toast" aria-live="polite"></div>
+<input type="file" id="file" accept="application/json,.json" hidden>
+<input type="file" id="mfile" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.opus,.flac" multiple hidden>
+<script>
+"use strict";
+const STORES=["tasks","projects","notes","learning","progress","transactions","goals","devices","media"];
+const ROUTES=["overview","workspace","learning","finance","media","prefs"];
+const WIDGETS=["tasks","storage","backup","finance","learning"];
+const L={
+id:{loc:"id-ID",cur:"IDR",
+ nav:{overview:"Ringkasan",workspace:"Ruang Kerja",learning:"Belajar",finance:"Keuangan",devices:"Perangkat",media:"Media",prefs:"Pengaturan"},
+ stores:{tasks:"Tugas",projects:"Proyek",notes:"Catatan",learning:"Materi belajar",progress:"Progres belajar",transactions:"Transaksi",goals:"Target tabungan",devices:"Perangkat",media:"Metadata media"},
+ g0:"Selamat pagi",g1:"Selamat siang",g2:"Selamat sore",g3:"Selamat malam",
+ w_tasks:"Tugas terbuka",w_storage:"Data tersimpan",w_backup:"Status backup",
+ noTasks:"Belum ada tugas. Tambahkan di Ruang Kerja.",openN:"{n} tugas belum selesai",records:"{n} data",
+ never:"Belum pernah backup",last:"Backup terakhir: {d}",goBackup:"Buka Pengaturan",
+ taskNew:"Tugas baru",taskPh:"Tulis tugas...",add:"Tambah",del:"Hapus",
+ soon:"Modul ini dikerjakan pada Phase {p}. Belum ada fitur yang bisa dipakai di sini.",
+ appearance:"Tampilan",theme:"Tema",system:"Ikuti sistem",light:"Terang",dark:"Gelap",lang:"Bahasa",
+ profile:"Profil",name:"Nama",namePh:"Nama panggilan",layout:"Tata letak ringkasan",show:"Tampilkan",up:"Naik",down:"Turun",
+ data:"Data dan backup",total:"Total {n} data di perangkat ini",exportB:"Ekspor backup",importB:"Impor backup",resetB:"Reset semua data",
+ remind:"Ingatkan backup setiap (hari, 0 = nonaktif)",remindMsg:"Sudah {n} hari sejak backup terakhir, atau belum pernah backup.",
+ localNote:"Data tersimpan di browser dan perangkat ini saja. Membersihkan data browser dapat menghapusnya, dan tidak ada sinkronisasi otomatis antar perangkat. Buat backup secara berkala.",
+ cancel:"Batal",ok:"Lanjutkan",restore:"Pulihkan",
+ impT:"Pulihkan backup?",impM:"File dibuat {d}. Berisi {n} data. Data yang sudah ada tidak ditimpa kecuali versi di file lebih baru.",
+ resT:"Reset semua data?",resM:"Seluruh data aplikasi di perangkat ini akan dihapus permanen. Buat backup dulu jika perlu.",
+ exported:"File backup dibuat: {f} ({s}). Cek folder unduhan.",exportFail:"Backup gagal dibuat. Tidak ada file yang dihasilkan.",
+ imported:"Backup dipulihkan: {a} ditambah, {u} diperbarui, {s} dilewati.",importFail:"Impor dibatalkan: {e}. Data Anda tidak diubah.",
+ badFile:"file bukan backup Athloniq yang valid",badVer:"versi format tidak didukung",
+ resetOk:"Semua data telah dihapus.",dbErr:"Penyimpanan lokal tidak tersedia: {e}",saveFail:"Gagal menyimpan: {e}",mSub:"Pustaka musik lokal, tersimpan permanen di perangkat ini.",mNone:"Belum ada lagu dipilih",mHint:"Tambahkan musik untuk mulai",mUnknown:"Artis tidak diketahui",mPlaying:"Sedang diputar",mPaused:"Dijeda",mStopped:"Berhenti",mShuf:"Acak",mOn:"aktif",mOff:"mati",mRep:"Ulangi",rOff:"mati",rAll:"semua",rOne:"satu lagu",mPrev:"Sebelumnya",mNext:"Berikutnya",mPlay:"Putar",mPause:"Jeda",mVol:"Volume",mLib:"Pustaka",mFav:"Favorit",mRecent:"Terakhir diputar",mAdd:"Tambah musik",mClear:"Kosongkan pustaka",mRm:"Hapus",mEmpty:"Belum ada lagu. Pilih file audio dari perangkat Anda.",mEmptyFav:"Belum ada favorit.",mEmptyRec:"Belum ada riwayat putar.",mMissingB:"File hilang",mBadB:"Format tidak didukung",mMissing:"File audio untuk {n} tidak ditemukan",mBadFmt:"Format audio tidak didukung: {n}",mAdded:"{a} lagu ditambahkan, {d} duplikat, {b} tidak valid.",mQuota:"Penyimpanan penuh. Hapus lagu atau kosongkan ruang browser.",mErrDb:"Pustaka musik tidak tersedia: {e}",mRmT:"Hapus lagu?",mRmM:"Salinan di pustaka Athloniq akan dihapus. File asli di perangkat Anda tidak tersentuh.",mClrT:"Kosongkan pustaka?",mClrM:"Semua lagu dan salinan audio di pustaka Athloniq akan dihapus. File asli di perangkat Anda tidak tersentuh.",mTimer:"Timer tidur",mMin:"{n} mnt",mCustom:"Custom (menit)",mSet:"Mulai",mTPause:"Jeda timer",mTResume:"Lanjutkan timer",mTCancel:"Batalkan timer",mTPaused:"(dijeda)",mTNone:"Tidak ada timer aktif",mTimerDone:"Timer selesai. Pemutaran dihentikan.",mEq:"Equalizer",mReset:"Reset",mStore:"Penyimpanan musik",mTracks:"Jumlah lagu",mFiles:"File audio tersimpan",mUsed:"Ukuran file di pustaka",mQuotaL:"Pemakaian browser / kuota",mRefresh:"Muat ulang database",mNoBackup:"Backup JSON tidak menyertakan audio. File musik hanya ada di browser ini.",mOpen:"Buka",f_income:"Pemasukan",f_expense:"Pengeluaran",f_net:"Selisih bulan ini",f_bal:"Saldo total",f_month:"Bulan",f_amount:"Jumlah (Rp)",f_note:"Catatan (opsional)",f_catBreak:"Pengeluaran per kategori",f_noTx:"Belum ada transaksi bulan ini.",f_goals:"Target tabungan",f_goalName:"Nama target",f_target:"Nominal target (Rp)",f_addGoal:"Tambah target",f_save:"Setor",f_noGoals:"Belum ada target tabungan.",f_csv:"Ekspor CSV",f_csvDone:"File CSV dibuat: {f}",f_badAmt:"Isian tidak valid. Jumlah harus angka positif dan tanggal terisi.",c_food:"Makanan",c_transport:"Transportasi",c_bills:"Tagihan",c_shop:"Belanja",c_health:"Kesehatan",c_edu:"Pendidikan",c_salary:"Gaji",c_side:"Penghasilan lain",c_gift:"Hadiah",c_other:"Lainnya",confT:"Hapus data ini?",confM:"Tindakan ini tidak dapat dibatalkan.",l_name:"Nama jalur belajar",l_lessonPh:"Judul materi",l_prog:"{d} dari {n} materi selesai",l_log:"Catat sesi",l_min:"Menit belajar",l_empty:"Belum ada jalur belajar. Buat yang pertama.",l_noLessons:"Belum ada materi.",l_paths:"Jalur",l_done:"Materi selesai",l_minutes:"Total menit",l_week:"7 hari terakhir (menit)",w_finance:"Keuangan",w_learning:"Progres belajar",k_prog:"Pemrograman",k_cs:"Ilmu Komputer",k_math:"Matematika",k_elec:"Elektronika",k_lang:"Bahasa",k_gen:"Pengetahuan Umum"},
+en:{loc:"en-US",cur:"USD",
+ nav:{overview:"Overview",workspace:"Workspace",learning:"Learning",finance:"Finance",devices:"Devices",media:"Media",prefs:"Settings"},
+ stores:{tasks:"Tasks",projects:"Projects",notes:"Notes",learning:"Learning materials",progress:"Learning progress",transactions:"Transactions",goals:"Savings goals",devices:"Devices",media:"Media metadata"},
+ g0:"Good morning",g1:"Good afternoon",g2:"Good afternoon",g3:"Good evening",
+ w_tasks:"Open tasks",w_storage:"Stored data",w_backup:"Backup status",
+ noTasks:"No tasks yet. Add one in Workspace.",openN:"{n} unfinished tasks",records:"{n} records",
+ never:"Never backed up",last:"Last backup: {d}",goBackup:"Open Settings",
+ taskNew:"New task",taskPh:"Write a task...",add:"Add",del:"Delete",
+ soon:"This module is planned for Phase {p}. Nothing usable here yet.",
+ appearance:"Appearance",theme:"Theme",system:"Follow system",light:"Light",dark:"Dark",lang:"Language",
+ profile:"Profile",name:"Name",namePh:"Display name",layout:"Overview layout",show:"Show",up:"Move up",down:"Move down",
+ data:"Data and backup",total:"{n} records stored on this device",exportB:"Export backup",importB:"Import backup",resetB:"Reset all data",
+ remind:"Remind me to back up every (days, 0 = off)",remindMsg:"It has been {n} days since your last backup, or you haven’t backed up yet.",
+ localNote:"Data is stored in this browser on this device only. Clearing browser data can delete it, and there is no automatic sync between devices. Back up regularly.",
+ cancel:"Cancel",ok:"Continue",restore:"Restore",
+ impT:"Restore backup?",impM:"File created {d}. Contains {n} records. Existing records are not overwritten unless the file’s version is newer.",
+ resT:"Reset all data?",resM:"All app data on this device will be permanently deleted. Back up first if you need to.",
+ exported:"Backup file created: {f} ({s}). Check your downloads folder.",exportFail:"Backup failed. No file was produced.",
+ imported:"Backup restored: {a} added, {u} updated, {s} skipped.",importFail:"Import cancelled: {e}. Your data was not changed.",
+ badFile:"not a valid Athloniq backup file",badVer:"unsupported format version",
+ resetOk:"All data has been deleted.",dbErr:"Local storage unavailable: {e}",saveFail:"Could not save: {e}",mSub:"Local music library, stored permanently on this device.",mNone:"No track selected",mHint:"Add music to get started",mUnknown:"Unknown artist",mPlaying:"Playing",mPaused:"Paused",mStopped:"Stopped",mShuf:"Shuffle",mOn:"on",mOff:"off",mRep:"Repeat",rOff:"off",rAll:"all",rOne:"one track",mPrev:"Previous",mNext:"Next",mPlay:"Play",mPause:"Pause",mVol:"Volume",mLib:"Library",mFav:"Favorites",mRecent:"Recently played",mAdd:"Add music",mClear:"Clear library",mRm:"Remove",mEmpty:"No tracks yet. Pick audio files from your device.",mEmptyFav:"No favorites yet.",mEmptyRec:"No play history yet.",mMissingB:"Missing file",mBadB:"Unsupported format",mMissing:"Audio file for {n} was not found",mBadFmt:"Unsupported audio format: {n}",mAdded:"{a} added, {d} duplicates, {b} invalid.",mQuota:"Storage is full. Remove tracks or free browser space.",mErrDb:"Music library unavailable: {e}",mRmT:"Remove track?",mRmM:"The copy in the Athloniq library will be deleted. Your original file on the device is untouched.",mClrT:"Clear library?",mClrM:"All tracks and audio copies in the Athloniq library will be deleted. Your original files on the device are untouched.",mTimer:"Sleep timer",mMin:"{n} min",mCustom:"Custom (minutes)",mSet:"Start",mTPause:"Pause timer",mTResume:"Resume timer",mTCancel:"Cancel timer",mTPaused:"(paused)",mTNone:"No active timer",mTimerDone:"Timer finished. Playback stopped.",mEq:"Equalizer",mReset:"Reset",mStore:"Music storage",mTracks:"Tracks",mFiles:"Audio files stored",mUsed:"File size in library",mQuotaL:"Browser usage / quota",mRefresh:"Reload database",mNoBackup:"JSON backup does not include audio. Music files exist only in this browser.",mOpen:"Open",f_income:"Income",f_expense:"Expenses",f_net:"Net this month",f_bal:"Total balance",f_month:"Month",f_amount:"Amount (IDR)",f_note:"Note (optional)",f_catBreak:"Spending by category",f_noTx:"No transactions this month.",f_goals:"Savings goals",f_goalName:"Goal name",f_target:"Target amount (IDR)",f_addGoal:"Add goal",f_save:"Deposit",f_noGoals:"No savings goals yet.",f_csv:"Export CSV",f_csvDone:"CSV file created: {f}",f_badAmt:"Invalid input. Amount must be a positive number and the date is required.",c_food:"Food",c_transport:"Transport",c_bills:"Bills",c_shop:"Shopping",c_health:"Health",c_edu:"Education",c_salary:"Salary",c_side:"Other income",c_gift:"Gift",c_other:"Other",confT:"Delete this item?",confM:"This cannot be undone.",l_name:"Learning path name",l_lessonPh:"Lesson title",l_prog:"{d} of {n} lessons done",l_log:"Log session",l_min:"Study minutes",l_empty:"No learning paths yet. Create your first one.",l_noLessons:"No lessons yet.",l_paths:"Paths",l_done:"Lessons done",l_minutes:"Total minutes",l_week:"Last 7 days (minutes)",w_finance:"Finance",w_learning:"Learning progress",k_prog:"Programming",k_cs:"Computer Science",k_math:"Mathematics",k_elec:"Electronics",k_lang:"Languages",k_gen:"General Knowledge"}
+};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ls={get(k,d){try{const v=localStorage.getItem("athloniq."+k);return v===null?d:JSON.parse(v)}catch{return d}},
+ set(k,v){try{localStorage.setItem("athloniq."+k,JSON.stringify(v));return true}catch{return false}}};
+let lang=ls.get("lang","id"),theme=ls.get("theme","system");
+if(!L[lang])lang="id";
+const t=(k,v={})=>String(L[lang][k]??k).replace(/\{(\w+)\}/g,(_,x)=>v[x]??"");
+const nf=n=>new Intl.NumberFormat(L[lang].loc).format(n);
+const df=(d,o)=>new Intl.DateTimeFormat(L[lang].loc,o||{dateStyle:"medium"}).format(d);
+const uid=()=>crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2);
+
+/* ---------- Theme ---------- */
+const mq=matchMedia("(prefers-color-scheme: dark)");
+function applyTheme(){const d=theme==="dark"||(theme==="system"&&mq.matches);
+ document.documentElement.dataset.theme=d?"dark":"light";
+ document.querySelector('meta[name=theme-color]').content=d?"#101820":"#F2F4F1"}
+mq.addEventListener("change",applyTheme);applyTheme();
+
+/* ---------- IndexedDB ---------- */
+let db=null;
+function openDB(){return new Promise((res,rej)=>{
+ if(!window.indexedDB)return rej(new Error("IndexedDB"));
+ const r=indexedDB.open("athloniq",1);
+ r.onupgradeneeded=()=>STORES.forEach(s=>{if(!r.result.objectStoreNames.contains(s))r.result.createObjectStore(s,{keyPath:"id"})});
+ r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);r.onblocked=()=>rej(new Error("blocked"))})}
+function tx(stores,mode,fn,fin){return new Promise((res,rej)=>{
+ let out;const x=db.transaction(stores,mode);
+ x.oncomplete=()=>res(fin?fin(out):out&&out.result);
+ x.onerror=()=>rej(x.error);x.onabort=()=>rej(x.error||new Error("aborted"));
+ out=fn(x)})}
+const dbAll=s=>tx(s,"readonly",x=>x.objectStore(s).getAll());
+const dbPut=(s,r)=>tx(s,"readwrite",x=>x.objectStore(s).put(r));
+const dbDel=(s,id)=>tx(s,"readwrite",x=>x.objectStore(s).delete(id));
+const dbCounts=()=>tx(STORES,"readonly",x=>STORES.map(s=>x.objectStore(s).count()),o=>o.map(r=>r.result));
+const dbDump=()=>tx(STORES,"readonly",x=>STORES.map(s=>x.objectStore(s).getAll()),o=>o.map(r=>r.result));
+const dbWipe=()=>tx(STORES,"readwrite",x=>{STORES.forEach(s=>x.objectStore(s).clear())});
+
+/* ---------- Backup ---------- */
+async function exportBackup(){
+ try{
+  const rows=await dbDump();
+  const payload={app:"athloniq",version:1,createdAt:new Date().toISOString(),data:Object.fromEntries(STORES.map((s,i)=>[s,rows[i]]))};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
+  if(!blob.size)throw new Error("empty");
+  const f="athloniq-backup-"+new Date().toLocaleDateString("sv-SE")+".json";
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=f;
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  ls.set("lastBackup",Date.now());
+  toast(t("exported",{f,s:(blob.size/1024).toFixed(1)+" KB"}));render();
+ }catch(e){toast(t("exportFail"),1)}}
+function validate(o){
+ if(!o||typeof o!=="object"||o.app!=="athloniq"||!o.data||typeof o.data!=="object"||isNaN(Date.parse(o.createdAt)))throw new Error(t("badFile"));
+ if(!Number.isInteger(o.version)||o.version<1||o.version>1)throw new Error(t("badVer"));
+ let n=0;
+ for(const k of Object.keys(o.data)){
+  if(!STORES.includes(k)||!Array.isArray(o.data[k]))throw new Error(t("badFile"));
+  for(const r of o.data[k]){if(!r||typeof r!=="object"||typeof r.id!=="string"||!r.id)throw new Error(t("badFile"));n++}}
+ return n}
+async function importBackup(file){
+ let o,n;
+ try{o=JSON.parse(await file.text());n=validate(o)}catch(e){return toast(t("importFail",{e:e instanceof SyntaxError?t("badFile"):e.message}),1)}
+ if(!await ask(t("impT"),t("impM",{d:df(new Date(o.createdAt),{dateStyle:"medium",timeStyle:"short"}),n:nf(n)}),t("restore")))return;
+ let a=0,u=0,s=0;
+ try{
+  await new Promise((res,rej)=>{
+   const x=db.transaction(STORES,"readwrite");
+   x.oncomplete=res;x.onerror=()=>rej(x.error);x.onabort=()=>rej(x.error||new Error("aborted"));
+   for(const k of Object.keys(o.data)){const st=x.objectStore(k);
+    for(const r of o.data[k]){st.get(r.id).onsuccess=e=>{const c=e.target.result;
+     if(!c){st.put(r);a++}else if((r.updatedAt||0)>(c.updatedAt||0)){st.put(r);u++}else s++}}}});
+  toast(t("imported",{a:nf(a),u:nf(u),s:nf(s)}));
+ }catch(e){toast(t("importFail",{e:e.message}),1)}
+ render()}
+
+/* ---------- UI helpers ---------- */
+function toast(m,err){const d=document.createElement("div");if(err)d.className="err";d.textContent=m;$("#toast").appendChild(d);setTimeout(()=>d.remove(),5000)}
+function ask(title,msg,ok){return new Promise(res=>{
+ $("#dT").textContent=title;$("#dM").textContent=msg;$("#dNo").textContent=t("cancel");$("#dYes").textContent=ok||t("ok");
+ const dlg=$("#dlg");const done=v=>{$("#dYes").onclick=$("#dNo").onclick=dlg.onclose=null;if(dlg.open)dlg.close();res(v)};
+ $("#dYes").onclick=()=>done(true);$("#dNo").onclick=()=>done(false);dlg.onclose=()=>done(false);dlg.showModal()})}
+const guard=fn=>async(...a)=>{try{await fn(...a)}catch(e){toast(t("saveFail",{e:e.message}),1)}};
+
+/* ---------- Views ---------- */
+const route=()=>{const r=location.hash.slice(1);return ROUTES.includes(r)?r:"overview"};
+function widgetCfg(){let c=ls.get("widgets",null);
+ if(!Array.isArray(c))c=[];
+ c=c.filter(w=>WIDGETS.includes(w.id));WIDGETS.forEach(id=>{if(!c.find(w=>w.id===id))c.push({id,on:true})});return c}
+function backupDue(){const d=Number(ls.get("backupDays",14));if(!d)return null;
+ const last=ls.get("lastBackup",0);const days=last?Math.floor((Date.now()-last)/864e5):d;
+ return days>=d?days:null}
+const NAVIC={overview:"M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",workspace:"M9 11l3 3 8-8M20 12v7a2 2 0 01-2 2H6a2 2 0 01-2-2V7a2 2 0 012-2h9",learning:"M4 5a2 2 0 012-2h14v16H6a2 2 0 00-2 2zM4 19a2 2 0 002 2h14",finance:"M3 7h16a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2zM3 7l2-3h12v3M16 14h2",devices:"M6 6h12v12H6zM9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4",media:"M9 18V5l12-2v13M9 18a3 3 0 11-6 0 3 3 0 016 0zM21 16a3 3 0 11-6 0 3 3 0 016 0z",prefs:"M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"};
+function nav(){$("#nav").innerHTML=ROUTES.map(r=>{const l=esc(L[lang].nav[r]);return `<a href="#${r}" aria-label="${l}" title="${l}" ${r===route()?'aria-current="page"':""}><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${NAVIC[r]}"/></svg><span>${l}</span></a>`}).join("")}
+
+async function viewOverview(){
+ const [tasks,counts,txs,lps]=await Promise.all([dbAll("tasks"),dbCounts(),dbAll("transactions"),dbAll("learning")]);
+ const open=tasks.filter(x=>!x.done).sort((a,b)=>b.createdAt-a.createdAt);
+ const total=counts.reduce((a,b)=>a+b,0),last=ls.get("lastBackup",0),name=ls.get("name","");
+ const h=new Date().getHours(),g=t("g"+(h<11?0:h<15?1:h<18?2:3));
+ const W={
+  tasks:`<h2>${t("w_tasks")}</h2><div class="big">${nf(open.length)}</div>${open.length?`<ul class="l">${open.slice(0,5).map(x=>`<li><span>${esc(x.title)}</span></li>`).join("")}</ul>`:`<div class="empty">${t("noTasks")}</div>`}`,
+  storage:`<h2>${t("w_storage")}</h2><div class="big">${nf(total)}</div><div class="muted">${t("records",{n:nf(total)})}</div>`,
+  backup:`<h2>${t("w_backup")}</h2><div>${last?t("last",{d:df(new Date(last),{dateStyle:"medium",timeStyle:"short"})}):t("never")}</div><p><a href="#prefs">${t("goBackup")}</a></p>`,
+  finance:(()=>{const a=txs.filter(goodTx),m=a.filter(x=>x.date.slice(0,7)===today().slice(0,7));return `<h2>${t("w_finance")}</h2><div class="big">${money(sumTx(a,"in")-sumTx(a,"out"))}</div><div class="muted">${t("f_income")}: ${money(sumTx(m,"in"))}</div><div class="muted">${t("f_expense")}: ${money(sumTx(m,"out"))}</div>`})(),
+  learning:(()=>{const q=lps.filter(p=>p&&Array.isArray(p.lessons)),n=q.reduce((s,p)=>s+p.lessons.length,0),d=q.reduce((s,p)=>s+p.lessons.filter(l=>l.done).length,0);return `<h2>${t("w_learning")}</h2><div class="big">${n?Math.round(d/n*100):0}%</div><div class="muted">${t("l_prog",{d,n})}</div>`})()};
+ return `<h1>${g}${name?", "+esc(name):""}</h1><p class="sub" id="clock">${clockText()}</p>
+ <div class="grid">${widgetCfg().filter(w=>w.on).map(w=>`<section class="card">${W[w.id]}</section>`).join("")}</div>`}
+const clockText=()=>df(new Date(),{dateStyle:"full",timeStyle:"short"});
+
+async function viewWorkspace(){
+ const tasks=(await dbAll("tasks")).sort((a,b)=>b.createdAt-a.createdAt);
+ return `<h1>${L[lang].nav.workspace}</h1><p class="sub">${t("taskNew")}</p>
+ <form class="row card" data-form="task"><input type="text" name="title" maxlength="200" placeholder="${esc(t("taskPh"))}" aria-label="${esc(t("taskNew"))}" style="flex:1;min-width:180px" required><button>${t("add")}</button></form>
+ <div class="card">${tasks.length?`<ul class="l">${tasks.map(x=>`<li><input type="checkbox" data-act="toggle" data-id="${esc(x.id)}" ${x.done?"checked":""} aria-label="${esc(x.title)}"><span class="${x.done?"done":""}">${esc(x.title)}</span><button class="ghost" data-act="del" data-id="${esc(x.id)}">${t("del")}</button></li>`).join("")}</ul>`:`<div class="empty">${t("noTasks")}</div>`}</div>`}
+
+const PHASE={learning:3,finance:3,devices:4,media:5};
+function viewSoon(r){return `<h1>${L[lang].nav[r]}</h1><div class="card empty">${t("soon",{p:PHASE[r]})}</div>`}
+
+async function viewPrefs(){
+ const counts=await dbCounts(),total=counts.reduce((a,b)=>a+b,0),due=backupDue();
+ const sel=(id,opts,cur)=>`<select id="${id}">${opts.map(([v,l])=>`<option value="${v}" ${v===cur?"selected":""}>${esc(l)}</option>`).join("")}</select>`;
+ const cfg=widgetCfg();
+ return `<h1>${L[lang].nav.prefs}</h1><p class="sub">&nbsp;</p>
+ <section class="card"><h2>${t("appearance")}</h2><div class="row">
+  <label>${t("theme")} ${sel("selTheme",[["system",t("system")],["light",t("light")],["dark",t("dark")]],theme)}</label>
+  <label>${t("lang")} ${sel("selLang",[["id","Bahasa Indonesia"],["en","English"]],lang)}</label></div></section>
+ <section class="card"><h2>${t("profile")}</h2><label>${t("name")} <input type="text" id="inName" maxlength="40" value="${esc(ls.get("name",""))}" placeholder="${esc(t("namePh"))}"></label></section>
+ <section class="card"><h2>${t("layout")}</h2><ul class="l">${cfg.map((w,i)=>`<li><input type="checkbox" data-act="wshow" data-id="${w.id}" ${w.on?"checked":""} aria-label="${esc(t("show"))}: ${esc(t("w_"+w.id))}"><span>${t("w_"+w.id)}</span>
+  <button class="ghost" data-act="wmove" data-id="${w.id}" data-d="-1" ${i===0?"disabled":""}>${t("up")}</button><button class="ghost" data-act="wmove" data-id="${w.id}" data-d="1" ${i===cfg.length-1?"disabled":""}>${t("down")}</button></li>`).join("")}</ul></section>
+ <section class="card"><h2>${t("data")}</h2>
+  ${due!==null?`<div class="card warn" role="status">${t("remindMsg",{n:due})}</div>`:""}
+  <p>${t("total",{n:nf(total)})}</p>
+  <ul class="l">${STORES.map((s,i)=>s==="devices"?"":`<li><span>${L[lang].stores[s]}</span><span class="muted" style="flex:none">${nf(counts[i])}</span></li>`).join("")}</ul>
+  <p class="muted">${t("localNote")}</p>
+  <div class="row"><button data-act="export">${t("exportB")}</button><button class="ghost" data-act="import">${t("importB")}</button><button class="danger" data-act="reset">${t("resetB")}</button></div>
+  <p><label>${t("remind")} <input type="number" id="inDays" min="0" max="365" value="${Number(ls.get("backupDays",14))}" style="width:90px"></label></p></section>`}
+
+let busy=0;
+async function render(){
+ const my=++busy;nav();const r=route();
+ document.documentElement.lang=lang;document.title="ATHLONIQ";
+ let html;
+ try{html=r==="overview"?await viewOverview():r==="workspace"?await viewWorkspace():r==="prefs"?await viewPrefs():r==="media"?await viewMedia():r==="learning"?await viewLearning():r==="finance"?await viewFinance():viewSoon(r)}
+ catch(e){html=`<h1>ATHLONIQ</h1><div class="card warn" role="alert">${esc(t("dbErr",{e:e.message}))}</div>`}
+ if(my!==busy)return;
+ $("#main").innerHTML=html;updateMini();if(r==="media")drawAll()}
+
+/* ---------- Media (AthloniqDB) ---------- */
+const M={db:null,ready:null,err:"",tracks:{},order:[],keys:new Set(),hist:[],back:[],bag:null,cur:null,url:null,a:new Audio(),ctx:null,g:null,f:[],tab:"all",seeking:false,bound:0,iv:0,
+ prefs:{shuffle:false,repeat:"off",vol:.8,eq:[0,0,0,0,0],cur:null},tm:ls.get("timer",null)};
+const MST={tracks:"id",blobs:"id",playlists:"id",settings:"id",playbackHistory:"trackId"};
+const EQF=[60,230,910,3600,14000];
+const IC={play:["M8 5v14l11-7z",1],pause:["M6 5h4v14H6zM14 5h4v14h-4z",1],prev:["M6 6h2v12H6zM9.5 12 18 18V6z",1],next:["M16 6h2v12h-2zM6 18l8.5-6L6 6z",1],
+ shuf:["M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"],rep:["M17 2l4 4-4 4M3 11V9a3 3 0 013-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 01-3 3H3"],
+ star:["M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"]};
+const ic=(n,fill,sz=22)=>`<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" aria-hidden="true" ${(IC[n][1]||fill)?'fill="currentColor" stroke="none"':'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'}><path d="${IC[n][0]}"/></svg>`;
+const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+const rLab=()=>t("r"+M.prefs.repeat[0].toUpperCase()+M.prefs.repeat.slice(1));
+const mFail=e=>toast(e&&e.name==="QuotaExceededError"?t("mQuota"):t("saveFail",{e:(e&&e.message)||e}),1);
+const needDb=()=>{if(M.db)return true;toast(t("mErrDb",{e:M.err}),1);return false};
+
+function mOpen(){return new Promise((res,rej)=>{
+ if(!window.indexedDB)return rej(new Error("IndexedDB"));
+ const r=indexedDB.open("AthloniqDB",1);
+ r.onupgradeneeded=()=>{for(const [n,k] of Object.entries(MST))if(!r.result.objectStoreNames.contains(n))r.result.createObjectStore(n,{keyPath:k})};
+ r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);r.onblocked=()=>rej(new Error("blocked"))})}
+const mtx=(st,mode,fn,fin)=>new Promise((res,rej)=>{let o;const x=M.db.transaction(st,mode);
+ x.oncomplete=()=>res(fin?fin(o):o&&o.result);x.onerror=()=>rej(x.error);x.onabort=()=>rej(x.error||new Error("aborted"));
+ try{o=fn(x)}catch(e){rej(e)}});
+const savePrefs=()=>M.db?mtx("settings","readwrite",x=>x.objectStore("settings").put({id:"prefs",...M.prefs})).catch(mFail):0;
+const saveOrder=()=>mtx("playlists","readwrite",x=>x.objectStore("playlists").put({id:"main",name:"Library",order:M.order,updatedAt:Date.now()}));
+
+async function loadLib(){
+ try{
+  if(!M.db)M.db=await mOpen();
+  M.db.onversionchange=()=>M.db.close();
+  const g=(s,f)=>mtx(s,"readonly",x=>f(x.objectStore(s)));
+  const [tr,keys,pl,st,hi]=await Promise.all([g("tracks",o=>o.getAll()),g("blobs",o=>o.getAllKeys()),g("playlists",o=>o.get("main")),g("settings",o=>o.get("prefs")),g("playbackHistory",o=>o.getAll())]);
+  M.tracks=Object.fromEntries(tr.filter(x=>x&&typeof x.id==="string").map(x=>[x.id,x]));
+  M.keys=new Set(keys);
+  const fix=Object.values(M.tracks).filter(x=>x.tv!==2&&typeof x.key==="string");
+  if(fix.length){fix.forEach(x=>{const n=x.key.split("|").slice(0,-2).join("|").replace(/\.[^.]+$/,"").trim();if(n){x.title=n;x.artist=""}x.tv=2});
+   try{await mtx("tracks","readwrite",o=>{fix.forEach(x=>o.objectStore("tracks").put(x))})}catch{}}
+  const seen=new Set();M.order=[...(pl&&Array.isArray(pl.order)?pl.order:[]),...Object.keys(M.tracks)].filter(i=>M.tracks[i]&&!seen.has(i)&&seen.add(i));
+  M.hist=hi.sort((a,b)=>b.at-a.at);
+  const p=st||{};
+  if(["off","all","one"].includes(p.repeat))M.prefs.repeat=p.repeat;
+  M.prefs.shuffle=!!p.shuffle;
+  if(typeof p.vol==="number")M.prefs.vol=Math.min(1,Math.max(0,p.vol));
+  if(Array.isArray(p.eq)&&p.eq.length===5)M.prefs.eq=p.eq.map(v=>Math.max(-12,Math.min(12,Number(v)||0)));
+  if(!M.cur&&p.cur&&M.tracks[p.cur]){M.cur=p.cur;M.prefs.cur=p.cur}
+  if(!M.g)M.a.volume=M.prefs.vol;
+  M.bag=null;M.err="";
+ }catch(e){M.err=e.message||String(e)}}
+
+function initMedia(){
+ if(!M.bound){M.bound=1;const a=M.a;a.preload="auto";
+  a.addEventListener("timeupdate",updateProg);a.addEventListener("loadedmetadata",updateProg);
+  a.addEventListener("play",syncPlayer);a.addEventListener("pause",syncPlayer);
+  a.addEventListener("ended",()=>{if(M.prefs.repeat==="one"){a.currentTime=0;a.play().catch(()=>{})}else advance(true).catch(()=>{})});
+  a.addEventListener("error",()=>{const tr=M.tracks[M.cur];if(tr&&M.url){tr.bad=true;toast(t("mBadFmt",{n:tr.title}),1);syncPlayer()}});
+  if(!M.iv)M.iv=setInterval(tick,500)}
+ if(M.tm&&M.tm.end&&M.tm.end<=Date.now())tmCancel();
+ M.ready=loadLib().then(()=>{if(M.err)toast(t("mErrDb",{e:M.err}),1);syncPlayer()});
+ return M.ready}
+
+function setupAudio(){
+ if(M.ctx)return;const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+ try{M.ctx=new C();const src=M.ctx.createMediaElementSource(M.a);let n=src;
+  M.f=EQF.map((fr,i)=>{const f=M.ctx.createBiquadFilter();f.type="peaking";f.frequency.value=fr;f.Q.value=1;f.gain.value=M.prefs.eq[i]||0;n.connect(f);n=f;return f});
+  M.g=M.ctx.createGain();M.g.gain.value=M.prefs.vol;M.a.volume=1;n.connect(M.g);M.g.connect(M.ctx.destination)}
+ catch(e){M.ctx=null;M.g=null;M.f=[]}}
+function setVol(v){M.prefs.vol=v;if(M.g)M.g.gain.value=v;else M.a.volume=v}
+
+async function playTrack(id,push=true){
+ if(!needDb())return;const tr=M.tracks[id];if(!tr)return;
+ let rec=null;
+ try{if(M.keys.has(id))rec=await mtx("blobs","readonly",x=>x.objectStore("blobs").get(id))}catch(e){return mFail(e)}
+ if(!rec||!rec.blob){M.keys.delete(id);syncPlayer();drawStore();return toast(t("mMissing",{n:tr.title}),1)}
+ setupAudio();
+ if(push&&M.cur&&M.cur!==id){M.back.push(M.cur);if(M.back.length>100)M.back.shift()}
+ if(M.bag)M.bag=M.bag.filter(i=>i!==id);
+ const a=M.a,old=M.url;a.pause();M.url=URL.createObjectURL(rec.blob);a.src=M.url;if(old)URL.revokeObjectURL(old);
+ M.cur=id;M.prefs.cur=id;tr.bad=false;savePrefs();
+ try{if(M.ctx&&M.ctx.state==="suspended")await M.ctx.resume();await a.play();markPlayed(id)}
+ catch(e){if(e.name!=="AbortError"){tr.bad=true;toast(t("mBadFmt",{n:tr.title}),1)}}
+ syncPlayer()}
+async function markPlayed(id){const at=Date.now();M.hist=[{trackId:id,at},...M.hist.filter(h=>h.trackId!==id)].slice(0,30);
+ try{await mtx("playbackHistory","readwrite",x=>x.objectStore("playbackHistory").put({trackId:id,at}))}catch{}
+ if(M.tab==="rec")drawList()}
+function togglePlay(){
+ if(!M.cur){if(M.order.length)playTrack(M.order[0]);return}
+ if(!M.url)return playTrack(M.cur);
+ if(M.a.paused){if(M.ctx&&M.ctx.state==="suspended")M.ctx.resume();M.a.play().catch(()=>{})}else M.a.pause()}
+function refill(){const o=M.order.filter(i=>i!==M.cur),b=o.length?o:M.order.slice();
+ for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}M.bag=b}
+function pickNext(auto){const o=M.order;if(!o.length)return null;
+ if(M.prefs.shuffle){
+  if(M.bag===null)refill();
+  M.bag=M.bag.filter(i=>M.tracks[i]);
+  if(!M.bag.length){if(auto&&M.prefs.repeat!=="all"){M.bag=null;return null}refill()}
+  return M.bag.shift()}
+ const i=o.indexOf(M.cur);if(i<0)return o[0];if(i+1<o.length)return o[i+1];
+ return(auto&&M.prefs.repeat!=="all")?null:o[0]}
+async function advance(auto){const id=pickNext(auto);
+ if(id)await playTrack(id);else{M.a.pause();M.a.currentTime=0;syncPlayer()}}
+async function prevTrack(){
+ if(M.a.currentTime>3){M.a.currentTime=0;return}
+ let id;if(M.prefs.shuffle&&M.back.length)id=M.back.pop();
+ else{const i=M.order.indexOf(M.cur);id=M.order[i>0?i-1:M.order.length-1]}
+ if(id)await playTrack(id,false)}
+
+const probe=f=>new Promise(res=>{const a=new Audio(),u=URL.createObjectURL(f);
+ const done=v=>{a.onloadedmetadata=a.onerror=null;a.removeAttribute("src");URL.revokeObjectURL(u);res(v)};
+ a.preload="metadata";a.onloadedmetadata=()=>done(isFinite(a.duration)?a.duration:0);a.onerror=()=>done(null);setTimeout(()=>done(null),8000);a.src=u});
+async function addFiles(files){
+ if(!needDb())return;let ok=0,dup=0,bad=0;
+ for(const f of files){
+  if(!(f.type.startsWith("audio/")||/\.(mp3|m4a|aac|wav|ogg|oga|opus|flac|weba)$/i.test(f.name))){bad++;continue}
+  const key=f.name+"|"+f.size+"|"+f.lastModified;
+  if(Object.values(M.tracks).some(x=>x.key===key)){dup++;continue}
+  const dur=await probe(f);if(dur===null){bad++;continue}
+  const base=f.name.replace(/\.[^.]+$/,"").trim()||f.name,id=uid();
+  const tr={id,key,title:base,artist:"",album:"",tv:2,duration:dur,size:f.size,type:f.type,fav:false,added:Date.now(),updatedAt:Date.now()};
+  try{await mtx(["tracks","blobs"],"readwrite",x=>{x.objectStore("blobs").put({id,blob:f});x.objectStore("tracks").put(tr)});
+   M.tracks[id]=tr;M.keys.add(id);M.order.push(id);ok++}
+  catch(e){mFail(e);break}}
+ try{await saveOrder()}catch(e){mFail(e)}
+ M.bag=null;toast(t("mAdded",{a:ok,d:dup,b:bad}),!ok&&(dup||bad)?1:0);syncPlayer();drawStore()}
+async function removeTracks(ids){
+ await mtx(["tracks","blobs","playbackHistory"],"readwrite",x=>{ids.forEach(i=>{x.objectStore("tracks").delete(i);x.objectStore("blobs").delete(i);x.objectStore("playbackHistory").delete(i)})});
+ ids.forEach(i=>{delete M.tracks[i];M.keys.delete(i)});
+ M.order=M.order.filter(i=>!ids.includes(i));M.hist=M.hist.filter(h=>!ids.includes(h.trackId));M.back=M.back.filter(i=>!ids.includes(i));M.bag=null;
+ if(ids.includes(M.cur)){const u=M.url;M.url=null;M.a.pause();M.a.removeAttribute("src");M.a.load();if(u)URL.revokeObjectURL(u);M.cur=null;M.prefs.cur=null;savePrefs()}
+ await saveOrder();syncPlayer();drawStore()}
+
+/* sleep timer: deadline based, one global interval */
+const tmLeft=()=>!M.tm?0:M.tm.left!=null?M.tm.left:Math.max(0,M.tm.end-Date.now());
+const tmLabel=()=>M.tm?fmt(Math.ceil(tmLeft()/1000))+(M.tm.left!=null?" "+t("mTPaused"):""):t("mTNone");
+function tmSave(){ls.set("timer",M.tm);drawTimer()}
+function tmCancel(){M.tm=null;ls.set("timer",null)}
+function tmStart(min){min=Math.min(600,Math.max(1,Math.round(Number(min)||0)));if(!min)return;M.tm={end:Date.now()+min*6e4};tmSave()}
+function tick(){
+ if(M.tm&&M.tm.end&&Date.now()>=M.tm.end){tmCancel();M.a.pause();toast(t("mTimerDone"));
+  try{if(window.Notification&&Notification.permission==="granted")new Notification("ATHLONIQ",{body:t("mTimerDone")})}catch{}drawTimer()}
+ const e=$("#tmText");if(e)e.textContent=tmLabel()}
+
+/* media UI */
+function updateProg(){const a=M.a,tr=M.tracks[M.cur],d=isFinite(a.duration)&&a.duration>0?a.duration:(tr?tr.duration:0)||0,p=d?a.currentTime/d:0;
+ const s=$("#mSeek");if(s&&!M.seeking)s.value=Math.round(p*1000);
+ const c=$("#mCur"),u=$("#mDur"),b=$("#mbar");if(c)c.textContent=fmt(a.currentTime);if(u)u.textContent=fmt(d);if(b)b.style.width=(p*100)+"%"}
+function syncPlayer(){updateMini();if(route()==="media"){drawNow();drawList()}}
+function updateMini(){const el=$("#mini");if(!el)return;const tr=M.tracks[M.cur],show=!!tr&&route()!=="media";
+ document.body.classList.toggle("hasmini",show);el.hidden=!show;if(!show)return;const pl=!M.a.paused&&!!M.url;
+ el.innerHTML=`<div class="mi"><b>${esc(tr.title)}</b><span class="muted">${esc(tr.artist||t("mUnknown"))}</span></div><button class="ib" data-m="play" aria-label="${esc(pl?t("mPause"):t("mPlay"))}">${ic(pl?"pause":"play",1)}</button><button class="ib" data-m="next" aria-label="${esc(t("mNext"))}">${ic("next")}</button><a class="mo" href="#media">${t("mOpen")}</a><div class="mbar"><i id="mbar"></i></div>`;updateProg()}
+async function viewMedia(){await M.ready;
+ return `<h1>${L[lang].nav.media}</h1><p class="sub">${t("mSub")}</p>${M.db?"":`<div class="card warn" role="alert">${esc(t("mErrDb",{e:M.err}))}</div>`}<div class="mgrid"><section class="card" id="mNow"></section><section class="card" id="mList"></section></div><div class="grid"><section class="card" id="mTimer"></section><section class="card" id="mEq"></section><section class="card" id="mStore"></section></div>`}
+function drawAll(){drawNow();drawList();drawTimer();drawEq();drawStore()}
+function drawNow(){const el=$("#mNow");if(!el)return;const tr=M.tracks[M.cur],pl=!M.a.paused&&!!M.url,sh=M.prefs.shuffle,rp=M.prefs.repeat;
+ const st=!tr?"":tr.bad?t("mBadB"):!M.keys.has(tr.id)?t("mMissingB"):pl?t("mPlaying"):M.url?t("mPaused"):t("mStopped");
+ const lb=(k,x)=>esc(t(k)),pp=esc(pl?t("mPause"):t("mPlay"));
+ el.innerHTML=`<div class="art"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4 28 28h-6l-2.2-5H12.2L10 28H4z M14 18h4l-2-4.6z" fill-rule="evenodd"/></svg></div>
+ <div class="mt"><b>${tr?esc(tr.title):t("mNone")}</b>${tr?(tr.artist?`<span class="muted">${esc(tr.artist)}</span>`:""):`<span class="muted">${t("mHint")}</span>`}${tr&&tr.album?`<span class="muted">${esc(tr.album)}</span>`:""}<span class="muted">${st}</span></div>
+ <input type="range" id="mSeek" min="0" max="1000" value="0" aria-label="${pp}"><div class="row sp muted"><span id="mCur">0:00</span><span id="mDur">0:00</span></div>
+ <div class="ctl">
+  <button class="ib${sh?" on":""}" data-m="shuf" aria-pressed="${sh}" title="${esc(t("mShuf")+": "+(sh?t("mOn"):t("mOff")))}" aria-label="${lb("mShuf")}">${ic("shuf")}</button>
+  <button class="ib" data-m="prev" title="${lb("mPrev")}" aria-label="${lb("mPrev")}">${ic("prev")}</button>
+  <button class="ib big" data-m="play" title="${pp}" aria-label="${pp}">${ic(pl?"pause":"play",1,30)}</button>
+  <button class="ib" data-m="next" title="${lb("mNext")}" aria-label="${lb("mNext")}">${ic("next")}</button>
+  <button class="ib${rp!=="off"?" on":""}" data-m="rep" aria-pressed="${rp!=="off"}" title="${esc(t("mRep")+": "+rLab())}" aria-label="${lb("mRep")}">${ic("rep")}${rp==="one"?'<span class="one">1</span>':""}</button></div>
+ <div class="muted row sp"><span>${t("mShuf")}: ${sh?t("mOn"):t("mOff")}</span><span>${t("mRep")}: ${rLab()}</span></div>
+ <label class="row" style="margin-top:8px">${t("mVol")} <input type="range" id="mVol" min="0" max="100" value="${Math.round(M.prefs.vol*100)}" style="flex:1"></label>`;updateProg()}
+function rows(){
+ const ids=M.tab==="fav"?M.order.filter(i=>M.tracks[i].fav):M.tab==="rec"?M.hist.map(h=>h.trackId).filter(i=>M.tracks[i]):M.order;
+ if(!ids.length)return `<div class="empty">${t(!M.order.length?"mEmpty":M.tab==="fav"?"mEmptyFav":"mEmptyRec")}</div>`;
+ const mv=M.tab==="all";
+ return ids.map((id,i)=>{const x=M.tracks[id],miss=!M.keys.has(id),on=id===M.cur;
+  return `<div class="tr${on?" now":""}"><span class="n">${on&&!M.a.paused?"▶":i+1}</span><button class="bare tt" data-m="play" data-id="${id}" title="${esc(x.title)}"><b>${esc(x.title)}</b><span class="muted">${esc(x.artist||t("mUnknown"))}${miss?" - "+t("mMissingB"):x.bad?" - "+t("mBadB"):""}</span></button><span class="muted">${fmt(x.duration)}</span><button class="bare${x.fav?" on":""}" data-m="fav" data-id="${id}" aria-pressed="${!!x.fav}" aria-label="${esc(t("mFav"))}">${ic("star",x.fav,18)}</button>${mv?`<button class="bare" data-m="up" data-id="${id}" aria-label="${esc(t("up"))}">↑</button><button class="bare" data-m="dn" data-id="${id}" aria-label="${esc(t("down"))}">↓</button>`:""}<button class="bare" data-m="rm" data-id="${id}" aria-label="${esc(t("mRm"))}">✕</button></div>`}).join("")}
+function drawList(){const el=$("#mList");if(!el)return;
+ el.innerHTML=`<div class="row sp"><h2>${t("mLib")} (${nf(M.order.length)})</h2><div class="row"><button data-m="add">${t("mAdd")}</button><button class="ghost" data-m="clear">${t("mClear")}</button></div></div>
+ <div class="row" style="margin:8px 0">${[["all","mLib"],["fav","mFav"],["rec","mRecent"]].map(([k,l])=>`<button class="ghost tab${M.tab===k?" on":""}" data-m="tab" data-tab="${k}" aria-pressed="${M.tab===k}">${t(l)}</button>`).join("")}</div>${rows()}`}
+function drawTimer(){const el=$("#mTimer");if(!el)return;const act=!!M.tm,pz=act&&M.tm.left!=null;
+ el.innerHTML=`<h2>${t("mTimer")}</h2><div class="big" id="tmText">${tmLabel()}</div>
+ <div class="row" style="margin:10px 0">${[5,10,15,20,30,45,60].map(m=>`<button class="ghost" data-m="tset" data-min="${m}">${t("mMin",{n:m})}</button>`).join("")}</div>
+ <div class="row"><input type="number" id="tmIn" min="1" max="600" placeholder="${esc(t("mCustom"))}" aria-label="${esc(t("mCustom"))}" style="width:150px"><button data-m="tcustom">${t("mSet")}</button></div>
+ ${act?`<div class="row" style="margin-top:10px">${pz?`<button data-m="tresume">${t("mTResume")}</button>`:`<button class="ghost" data-m="tpause">${t("mTPause")}</button>`}<button class="danger" data-m="tcancel">${t("mTCancel")}</button></div>`:""}`}
+function drawEq(){const el=$("#mEq");if(!el)return;
+ el.innerHTML=`<h2>${t("mEq")}</h2>`+EQF.map((fr,i)=>`<div class="eqr"><span class="muted">${fr>=1000?fr/1000+" kHz":fr+" Hz"}</span><input type="range" id="eq${i}" data-i="${i}" min="-12" max="12" step="1" value="${M.prefs.eq[i]}" aria-label="${fr} Hz"><span class="muted" id="eqv${i}">${M.prefs.eq[i]} dB</span></div>`).join("")+`<p><button class="ghost" data-m="eqreset">${t("mReset")}</button></p>`}
+async function drawStore(){const el=$("#mStore");if(!el)return;let e=null;
+ try{if(navigator.storage&&navigator.storage.estimate)e=await navigator.storage.estimate()}catch{}
+ if(!$("#mStore"))return;
+ const tot=Object.values(M.tracks).reduce((s,x)=>s+(x.size||0),0),mb=n=>(n/1048576).toFixed(1)+" MB";
+ $("#mStore").innerHTML=`<h2>${t("mStore")}</h2><ul class="l"><li><span>${t("mTracks")}</span><b>${nf(M.order.length)}</b></li><li><span>${t("mFiles")}</span><b>${nf(M.keys.size)}</b></li><li><span>${t("mUsed")}</span><b>${mb(tot)}</b></li>${e&&e.quota?`<li><span>${t("mQuotaL")}</span><b>${mb(e.usage)} / ${mb(e.quota)}</b></li>`:""}</ul><p class="muted">${t("mNoBackup")}</p><button class="ghost" data-m="refresh">${t("mRefresh")}</button>`}
+
+document.addEventListener("click",guard(async e=>{
+ const b=e.target.closest("[data-m]");if(!b)return;const k=b.dataset.m,id=b.dataset.id;
+ if(!needDb())return;
+ if(k==="add")$("#mfile").click();
+ else if(k==="play"){if(!id||id===M.cur)togglePlay();else await playTrack(id)}
+ else if(k==="next")await advance(false);
+ else if(k==="prev")await prevTrack();
+ else if(k==="shuf"){M.prefs.shuffle=!M.prefs.shuffle;M.bag=null;savePrefs();drawNow()}
+ else if(k==="rep"){M.prefs.repeat={off:"all",all:"one",one:"off"}[M.prefs.repeat];savePrefs();drawNow()}
+ else if(k==="fav"){const x=M.tracks[id];if(x){x.fav=!x.fav;x.updatedAt=Date.now();await mtx("tracks","readwrite",o=>o.objectStore("tracks").put(x));drawList()}}
+ else if(k==="up"||k==="dn"){const i=M.order.indexOf(id),j=i+(k==="up"?-1:1);if(i>=0&&j>=0&&j<M.order.length){[M.order[i],M.order[j]]=[M.order[j],M.order[i]];await saveOrder();drawList()}}
+ else if(k==="rm"){if(await ask(t("mRmT"),t("mRmM"),t("mRm")))await removeTracks([id])}
+ else if(k==="clear"){if(M.order.length&&await ask(t("mClrT"),t("mClrM"),t("mClear")))await removeTracks(M.order.slice())}
+ else if(k==="tab"){M.tab=b.dataset.tab;drawList()}
+ else if(k==="tset")tmStart(b.dataset.min);
+ else if(k==="tcustom")tmStart($("#tmIn").value);
+ else if(k==="tpause"){if(M.tm&&M.tm.end){M.tm={left:tmLeft()};tmSave()}}
+ else if(k==="tresume"){if(M.tm&&M.tm.left!=null){M.tm={end:Date.now()+M.tm.left};tmSave()}}
+ else if(k==="tcancel"){tmCancel();drawTimer()}
+ else if(k==="eqreset"){M.prefs.eq=[0,0,0,0,0];M.f.forEach(f=>f.gain.value=0);savePrefs();drawEq()}
+ else if(k==="refresh"){await loadLib();if(M.err)toast(t("mErrDb",{e:M.err}),1);syncPlayer();drawStore()}
+}));
+document.addEventListener("input",e=>{const el=e.target;
+ if(el.id==="mSeek"){M.seeking=true;const d=M.a.duration;if(isFinite(d)&&M.url)M.a.currentTime=el.value/1000*d}
+ else if(el.id==="mVol")setVol(el.value/100);
+ else if(/^eq\d$/.test(el.id)){const i=+el.dataset.i,v=Number(el.value);M.prefs.eq[i]=v;if(M.f[i])M.f[i].gain.value=v;const l=$("#eqv"+i);if(l)l.textContent=v+" dB"}});
+document.addEventListener("change",e=>{const el=e.target,id=el.id;
+ if(id==="mSeek")M.seeking=false;
+ else if(id==="mVol"||/^eq\d$/.test(id))savePrefs();
+ else if(id==="mfile"){const fs=[...el.files];el.value="";if(fs.length)addFiles(fs).catch(mFail)}});
+
+/* ---------- Finance & Learning ---------- */
+const money=n=>new Intl.NumberFormat(L[lang].loc,{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(n||0);
+const today=()=>new Date().toLocaleDateString("sv-SE");
+let finMonth=today().slice(0,7);
+const ECATS=["food","transport","bills","shop","health","edu","other"],ICATS=["salary","side","gift","other"],KCATS=["prog","cs","math","elec","lang","gen"];
+function dl(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+const sumTx=(a,ty)=>a.filter(x=>x.type===ty).reduce((s,x)=>s+x.amount,0);
+const goodTx=x=>x&&typeof x.date==="string"&&Number.isFinite(x.amount)&&(x.type==="in"||x.type==="out");
+
+async function viewFinance(){
+ const [rawTx,goals]=await Promise.all([dbAll("transactions"),dbAll("goals")]);
+ const all=rawTx.filter(goodTx);
+ const mon=all.filter(x=>x.date.slice(0,7)===finMonth).sort((a,b)=>b.date.localeCompare(a.date)||b.createdAt-a.createdAt);
+ const inc=sumTx(mon,"in"),exp=sumTx(mon,"out"),bal=sumTx(all,"in")-sumTx(all,"out");
+ const by={};mon.filter(x=>x.type==="out").forEach(x=>by[x.category]=(by[x.category]||0)+x.amount);
+ const cats=Object.entries(by).sort((a,b)=>b[1]-a[1]);
+ const gl=goals.filter(g=>g&&Number.isFinite(g.target)&&g.target>0).sort((a,b)=>b.createdAt-a.createdAt);
+ return `<h1>${L[lang].nav.finance}</h1>
+ <p class="sub row"><label>${t("f_month")} <input type="month" id="finMonth" value="${esc(finMonth)}"></label><button class="ghost" data-f="csv">${t("f_csv")}</button></p>
+ <div class="grid">${[["f_income",inc],["f_expense",exp],["f_net",inc-exp],["f_bal",bal]].map(([k,v])=>`<section class="card"><h2>${t(k)}</h2><div class="big">${money(v)}</div></section>`).join("")}</div>
+ <form class="card row gap" data-form="tx">
+  <select name="cat" aria-label="${esc(t("f_catBreak"))}"><optgroup label="${esc(t("f_expense"))}">${ECATS.map(c=>`<option value="out:${c}">${esc(t("c_"+c))}</option>`).join("")}</optgroup><optgroup label="${esc(t("f_income"))}">${ICATS.map(c=>`<option value="in:${c}">${esc(t("c_"+c))}</option>`).join("")}</optgroup></select>
+  <input type="number" name="amount" min="1" step="1" placeholder="${esc(t("f_amount"))}" aria-label="${esc(t("f_amount"))}" required style="width:150px">
+  <input type="date" name="date" value="${today()}" aria-label="${esc(t("f_month"))}" required>
+  <input type="text" name="note" maxlength="120" placeholder="${esc(t("f_note"))}" aria-label="${esc(t("f_note"))}" style="flex:1;min-width:140px">
+  <button>${t("add")}</button></form>
+ <section class="card"><h2>${t("f_catBreak")}</h2>${cats.length?cats.map(([c,v])=>`<div class="row sp"><span>${esc(t("c_"+c))}</span><span>${money(v)}</span></div><div class="bar"><i style="width:${Math.round(v/exp*100)}%"></i></div>`).join(""):`<div class="empty">${t("f_noTx")}</div>`}</section>
+ <section class="card">${mon.length?`<ul class="l">${mon.map(x=>`<li><span>${esc(x.date)} - ${esc(t("c_"+x.category))}${x.note?": "+esc(x.note):""}</span><b>${x.type==="in"?"+":"-"}${money(x.amount)}</b><button class="ghost" data-f="deltx" data-id="${esc(x.id)}" aria-label="${esc(t("del"))}">✕</button></li>`).join("")}</ul>`:`<div class="empty">${t("f_noTx")}</div>`}</section>
+ <section class="card"><h2>${t("f_goals")}</h2>
+  <form class="row" data-form="goal"><input type="text" name="name" maxlength="60" placeholder="${esc(t("f_goalName"))}" aria-label="${esc(t("f_goalName"))}" required style="flex:1;min-width:140px"><input type="number" name="target" min="1" step="1" placeholder="${esc(t("f_target"))}" aria-label="${esc(t("f_target"))}" required style="width:170px"><button>${t("f_addGoal")}</button></form>
+  ${gl.length?gl.map(g=>{const sv=Number.isFinite(g.saved)?g.saved:0,pc=Math.min(100,Math.round(sv/g.target*100));return `<div class="gap"><div class="row sp"><b>${esc(g.name)}</b><span class="muted">${money(sv)} / ${money(g.target)} (${pc}%)</span></div><div class="bar"><i style="width:${pc}%"></i></div><form class="row" data-form="save" data-id="${esc(g.id)}"><input type="number" name="amount" min="1" step="1" placeholder="${esc(t("f_amount"))}" aria-label="${esc(t("f_amount"))}" required style="width:150px"><button class="ghost">${t("f_save")}</button><button type="button" class="danger" data-f="delgoal" data-id="${esc(g.id)}">${t("del")}</button></form></div>`}).join(""):`<div class="empty">${t("f_noGoals")}</div>`}</section>`}
+
+async function exportCsv(){
+ const rows=(await dbAll("transactions")).filter(goodTx).filter(x=>x.date.slice(0,7)===finMonth).sort((a,b)=>a.date.localeCompare(b.date));
+ const q=v=>{v=String(v??"");if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
+ const all=[["date","type","category","amount","note"],...rows.map(x=>[x.date,x.type==="in"?"income":"expense",x.category,x.amount,x.note||""])];
+ const blob=new Blob(["\ufeff"+all.map(r=>r.map(q).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"});
+ const f="athloniq-transaksi-"+finMonth+".csv";dl(blob,f);toast(t("f_csvDone",{f}))}
+
+async function viewLearning(){
+ const [raw,sess]=await Promise.all([dbAll("learning"),dbAll("progress")]);
+ const paths=raw.filter(p=>p&&typeof p.title==="string").sort((a,b)=>b.createdAt-a.createdAt);
+ const ls_=p=>Array.isArray(p.lessons)?p.lessons:[];
+ const tot=paths.reduce((s,p)=>s+ls_(p).length,0),done=paths.reduce((s,p)=>s+ls_(p).filter(l=>l.done).length,0);
+ const ss=sess.filter(x=>Number.isFinite(x.minutes)),mins=ss.reduce((s,x)=>s+x.minutes,0),wk=Date.now()-7*864e5,wm=ss.filter(x=>x.createdAt>=wk).reduce((s,x)=>s+x.minutes,0);
+ return `<h1>${L[lang].nav.learning}</h1><p class="sub">&nbsp;</p>
+ <div class="grid">${[["l_paths",paths.length],["l_done",done+" / "+tot],["l_minutes",nf(mins)],["l_week",nf(wm)]].map(([k,v])=>`<section class="card"><h2>${t(k)}</h2><div class="big">${v}</div></section>`).join("")}</div>
+ <form class="card row gap" data-form="path"><input type="text" name="title" maxlength="80" placeholder="${esc(t("l_name"))}" aria-label="${esc(t("l_name"))}" required style="flex:1;min-width:160px"><select name="cat" aria-label="${esc(t("l_name"))}">${KCATS.map(c=>`<option value="${c}">${esc(t("k_"+c))}</option>`).join("")}</select><button>${t("add")}</button></form>
+ ${paths.length?paths.map(p=>{const L2=ls_(p),d=L2.filter(l=>l.done).length,pc=L2.length?Math.round(d/L2.length*100):0;
+  return `<section class="card"><div class="row sp"><div><h2 style="margin:0">${esc(p.title)}</h2><span class="muted">${esc(t("k_"+p.category))} - ${t("l_prog",{d,n:L2.length})}</span></div><button class="danger" data-f="delpath" data-id="${esc(p.id)}">${t("del")}</button></div>
+  <div class="bar"><i style="width:${pc}%"></i></div>
+  ${L2.length?`<ul class="l">${L2.map(l=>`<li><input type="checkbox" data-f="lt" data-id="${esc(p.id)}" data-lid="${esc(l.id)}" ${l.done?"checked":""} aria-label="${esc(l.title)}"><span class="${l.done?"done":""}">${esc(l.title)}</span><button class="ghost" data-f="dellesson" data-id="${esc(p.id)}" data-lid="${esc(l.id)}" aria-label="${esc(t("del"))}">✕</button></li>`).join("")}</ul>`:`<div class="empty">${t("l_noLessons")}</div>`}
+  <form class="row gap" data-form="lesson" data-id="${esc(p.id)}"><input type="text" name="title" maxlength="120" placeholder="${esc(t("l_lessonPh"))}" aria-label="${esc(t("l_lessonPh"))}" required style="flex:1;min-width:140px"><button class="ghost">${t("add")}</button></form>
+  <form class="row gap" data-form="study" data-id="${esc(p.id)}"><input type="number" name="min" min="1" max="1440" step="1" placeholder="${esc(t("l_min"))}" aria-label="${esc(t("l_min"))}" required style="width:150px"><button class="ghost">${t("l_log")}</button></form></section>`}).join(""):`<div class="card empty">${t("l_empty")}</div>`}`}
+
+document.addEventListener("submit",guard(async e=>{
+ const f=e.target,k=f.dataset.form;if(!k||k==="task")return;e.preventDefault();
+ const v=n=>f.elements[n]?f.elements[n].value:"",id=f.dataset.id,now=Date.now();
+ const num=n=>Math.round(Number(v(n)));
+ if(k==="tx"){const [ty,cat]=v("cat").split(":"),amt=num("amount"),d=v("date");
+  if(!["in","out"].includes(ty)||!(ty==="out"?ECATS:ICATS).includes(cat)||!Number.isFinite(amt)||amt<=0||amt>1e12||!/^\d{4}-\d{2}-\d{2}$/.test(d))return toast(t("f_badAmt"),1);
+  await dbPut("transactions",{id:uid(),type:ty,amount:amt,category:cat,note:v("note").trim().slice(0,120),date:d,createdAt:now,updatedAt:now});finMonth=d.slice(0,7)}
+ else if(k==="goal"){const nm=v("name").trim().slice(0,60),tg=num("target");
+  if(!nm||!Number.isFinite(tg)||tg<=0||tg>1e12)return toast(t("f_badAmt"),1);
+  await dbPut("goals",{id:uid(),name:nm,target:tg,saved:0,createdAt:now,updatedAt:now})}
+ else if(k==="save"){const amt=num("amount");if(!Number.isFinite(amt)||amt<=0||amt>1e12)return toast(t("f_badAmt"),1);
+  const g=(await dbAll("goals")).find(x=>x.id===id);if(!g)return;g.saved=(Number.isFinite(g.saved)?g.saved:0)+amt;g.updatedAt=now;await dbPut("goals",g)}
+ else if(k==="path"){const ti=v("title").trim().slice(0,80),c=v("cat");if(!ti||!KCATS.includes(c))return;
+  await dbPut("learning",{id:uid(),title:ti,category:c,lessons:[],createdAt:now,updatedAt:now})}
+ else if(k==="lesson"){const ti=v("title").trim().slice(0,120);if(!ti)return;
+  const p=(await dbAll("learning")).find(x=>x.id===id);if(!p)return;p.lessons=[...(Array.isArray(p.lessons)?p.lessons:[]),{id:uid(),title:ti,done:false}];p.updatedAt=now;await dbPut("learning",p)}
+ else if(k==="study"){const m=num("min");if(!Number.isFinite(m)||m<1||m>1440)return toast(t("f_badAmt"),1);
+  await dbPut("progress",{id:uid(),pathId:id,minutes:m,date:today(),createdAt:now,updatedAt:now})}
+ else return;
+ render()}));
+document.addEventListener("click",guard(async e=>{
+ const b=e.target.closest("[data-f]");if(!b)return;const k=b.dataset.f,id=b.dataset.id;
+ if(k==="csv")return exportCsv();
+ if(!await ask(t("confT"),t("confM"),t("del")))return;
+ if(k==="deltx")await dbDel("transactions",id);
+ else if(k==="delgoal")await dbDel("goals",id);
+ else if(k==="delpath"){await dbDel("learning",id);const ss=(await dbAll("progress")).filter(x=>x.pathId===id);for(const x of ss)await dbDel("progress",x.id)}
+ else if(k==="dellesson"){const p=(await dbAll("learning")).find(x=>x.id===id);if(p){p.lessons=(p.lessons||[]).filter(l=>l.id!==b.dataset.lid);p.updatedAt=Date.now();await dbPut("learning",p)}}
+ render()}));
+document.addEventListener("change",guard(async e=>{const el=e.target;
+ if(el.id==="finMonth"){if(/^\d{4}-\d{2}$/.test(el.value)){finMonth=el.value;render()}}
+ else if(el.dataset&&el.dataset.f==="lt"){const p=(await dbAll("learning")).find(x=>x.id===el.dataset.id);
+  const l=p&&(p.lessons||[]).find(x=>x.id===el.dataset.lid);if(l){l.done=el.checked;p.updatedAt=Date.now();await dbPut("learning",p);render()}}}));
+
+/* ---------- Events (single delegated set) ---------- */
+document.addEventListener("click",guard(async e=>{
+ const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act,id=b.dataset.id;
+ if(a==="del"){await dbDel("tasks",id);render()}
+ else if(a==="wmove"){const c=widgetCfg(),i=c.findIndex(w=>w.id===id),j=i+Number(b.dataset.d);
+  if(j>=0&&j<c.length){[c[i],c[j]]=[c[j],c[i]];ls.set("widgets",c);render()}}
+ else if(a==="export")await exportBackup();
+ else if(a==="import"){$("#file").value="";$("#file").click()}
+ else if(a==="reset"){if(await ask(t("resT"),t("resM"),t("resetB"))){await dbWipe();toast(t("resetOk"));render()}}
+}));
+document.addEventListener("change",guard(async e=>{
+ const el=e.target,a=el.dataset&&el.dataset.act;
+ if(a==="toggle"){const r=(await dbAll("tasks")).find(x=>x.id===el.dataset.id);if(r){r.done=el.checked;r.updatedAt=Date.now();await dbPut("tasks",r);render()}}
+ else if(a==="wshow"){const c=widgetCfg();c.find(w=>w.id===el.dataset.id).on=el.checked;ls.set("widgets",c)}
+ else if(el.id==="selTheme"){theme=el.value;ls.set("theme",theme);applyTheme()}
+ else if(el.id==="selLang"){lang=el.value;ls.set("lang",lang);render()}
+ else if(el.id==="inName")ls.set("name",el.value.trim());
+ else if(el.id==="inDays"){const n=Math.max(0,Math.min(365,parseInt(el.value,10)||0));ls.set("backupDays",n);render()}
+ else if(el.id==="file"&&el.files[0])await importBackup(el.files[0]);
+}));
+document.addEventListener("submit",guard(async e=>{
+ const f=e.target;if(f.dataset.form!=="task")return;e.preventDefault();
+ const title=f.title.value.trim().slice(0,200);if(!title)return;
+ const now=Date.now();await dbPut("tasks",{id:uid(),title,done:false,createdAt:now,updatedAt:now});render()}));
+addEventListener("hashchange",render);
+setInterval(()=>{const c=$("#clock");if(c)c.textContent=clockText()},30000);
+
+/* ---------- Boot ---------- */
+openDB().then(d=>{db=d;db.onversionchange=()=>db.close();
+ if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+ initMedia();render()}).catch(e=>{nav();$("#main").innerHTML=`<h1>ATHLONIQ</h1><div class="card warn" role="alert">${esc(t("dbErr",{e:e.message}))}</div>`});
+</script>
+</body>
+</html>
